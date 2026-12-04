@@ -44,12 +44,12 @@ class Solution(Instance):
         assert self.facilities[facility_index] == 0
         self.facilities[facility_index] = np.True_
 
-    def get_next_cheapest_facility(self)-> int:
-        return (self.sorted_fcost_index == self.next_cheapest_facility_index).argmax()
+    def get_x_next_cheapest_fcost(self, j_list, x:int = 1)-> int:
+        return np.argpartition(self.sorted_fcost_index[np.isin(self.sorted_fcost_index,j_list,invert=True)], x)[:x]
     
     def open_next_cheapest_facility(self):
         assert self.facilities.sum() < self.next_cheapest_facility_index + 1
-        to_open = self.get_next_cheapest_facility()
+        to_open = (self.sorted_fcost_index == self.next_cheapest_facility_index).argmax()
         self.open_facility(to_open)
         self.next_cheapest_facility_index += 1
         return to_open
